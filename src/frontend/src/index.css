@@ -1,0 +1,217 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Lato:wght@300;400;700;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "PlayfairDisplay";
+  src: url("/assets/fonts/PlayfairDisplay.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+
+    /* ROOH Brand — dark mode only */
+    --background: 0.12 0.005 260;
+    --foreground: 0.97 0.01 80;
+    --card: 0.155 0.007 260;
+    --card-foreground: 0.97 0.01 80;
+    --popover: 0.16 0.006 260;
+    --popover-foreground: 0.97 0.01 80;
+
+    /* Gold primary */
+    --primary: 0.72 0.12 75;
+    --primary-foreground: 0.12 0.005 260;
+
+    /* Deep green accent */
+    --secondary: 0.42 0.1 155;
+    --secondary-foreground: 0.97 0.01 80;
+
+    --muted: 0.2 0.006 260;
+    --muted-foreground: 0.65 0.01 80;
+
+    --accent: 0.42 0.1 155;
+    --accent-foreground: 0.97 0.01 80;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.25 0.01 80;
+    --input: 0.22 0.01 80;
+    --ring: 0.72 0.12 75;
+
+    --chart-1: 0.72 0.12 75;
+    --chart-2: 0.42 0.1 155;
+    --chart-3: 0.6 0.09 55;
+    --chart-4: 0.5 0.08 180;
+    --chart-5: 0.7 0.14 45;
+
+    --sidebar: 0.155 0.007 260;
+    --sidebar-foreground: 0.97 0.01 80;
+    --sidebar-primary: 0.72 0.12 75;
+    --sidebar-primary-foreground: 0.12 0.005 260;
+    --sidebar-accent: 0.42 0.1 155;
+    --sidebar-accent-foreground: 0.97 0.01 80;
+    --sidebar-border: 0.25 0.01 80;
+    --sidebar-ring: 0.72 0.12 75;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Lato", "GeneralSans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Playfair Display", serif;
+  }
+
+  .text-gold {
+    color: #c9a84c;
+  }
+
+  .text-cream {
+    color: #ede4d0;
+  }
+
+  .bg-rooh-black {
+    background-color: #111315;
+  }
+
+  .bg-rooh-dark {
+    background-color: #1a1d1f;
+  }
+
+  .bg-rooh-green {
+    background-color: #2d6a4f;
+  }
+
+  .border-gold {
+    border-color: #c9a84c;
+  }
+
+  .section-label {
+    @apply text-xs font-bold uppercase tracking-[0.25em] text-primary;
+    font-family: "Lato", sans-serif;
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-4xl lg:text-5xl font-display font-bold uppercase tracking-wide;
+    color: #c9a84c;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center px-8 py-3 text-sm font-bold uppercase tracking-widest transition-all duration-300;
+    background-color: #c9a84c;
+    color: #141516;
+    border: 2px solid #c9a84c;
+  }
+
+  .btn-gold:hover {
+    background-color: #b8923e;
+    border-color: #b8923e;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(201, 168, 76, 0.3);
+  }
+
+  .btn-gold-outline {
+    @apply inline-flex items-center justify-center px-8 py-3 text-sm font-bold uppercase tracking-widest transition-all duration-300;
+    background-color: transparent;
+    color: #c9a84c;
+    border: 2px solid #c9a84c;
+  }
+
+  .btn-gold-outline:hover {
+    background-color: #c9a84c;
+    color: #141516;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(201, 168, 76, 0.3);
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.8s ease-out both;
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.8s ease-out both;
+  }
+
+  .page-hero {
+    @apply relative flex items-center justify-center text-center;
+    min-height: 60vh;
+    background-color: #111315;
+  }
+
+  .admin-panel {
+    @apply min-h-screen bg-rooh-black text-foreground;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Ensure images don't overflow */
+img {
+  max-width: 100%;
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #111315;
+}
+::-webkit-scrollbar-thumb {
+  background: #c9a84c55;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c9a84c;
+}
